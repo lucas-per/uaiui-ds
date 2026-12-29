@@ -4,8 +4,8 @@
   --_fg: var(--interface-function-primary-normal-txtOn);
   --_bg-hover: var(--interface-function-primary-action-background);
   --_fg-hover: var(--interface-function-primary-action-txtOn);
-  --_bg-press: var(--interface-function-primary-active-background);
-  --_fg-press: var(--interface-function-primary-active-txtOn);
+  --_bg-press: var(--interface-function-primary-pressed-background);
+  --_fg-press: var(--interface-function-primary-pressed-txtOn);
   --_border: var(--button-border);
 
   display: inline-flex; align-items: center; justify-content: center;
@@ -32,22 +32,22 @@
 .uai-button[data-style="secondary"] {
   --_bg: var(--interface-function-secondary-normal-background); --_fg: var(--interface-function-secondary-normal-txtOn);
   --_bg-hover: var(--interface-function-secondary-action-background); --_fg-hover: var(--interface-function-secondary-action-txtOn);
-  --_bg-press: var(--interface-function-secondary-active-background); --_fg-press: var(--interface-function-secondary-active-txtOn);
+  --_bg-press: var(--interface-function-secondary-pressed-background); --_fg-press: var(--interface-function-secondary-pressed-txtOn);
 }
 .uai-button[data-style="danger"] {
   --_bg: var(--interface-function-error-normal-background); --_fg: var(--interface-function-error-normal-txtOn);
   --_bg-hover: var(--interface-function-error-action-background); --_fg-hover: var(--interface-function-error-action-txtOn);
-  --_bg-press: var(--interface-function-error-active-background); --_fg-press: var(--interface-function-error-active-txtOn);
+  --_bg-press: var(--interface-function-error-pressed-background); --_fg-press: var(--interface-function-error-pressed-txtOn);
 }
 .uai-button[data-type="outlined"] {
   --_bg: var(--button-outlined-normal-background); --_fg: var(--button-outlined-normal-txtOn);
   --_bg-hover: var(--button-outlined-action-background); --_fg-hover: var(--button-outlined-action-txtOn);
-  --_bg-press: var(--button-outlined-active-background); --_fg-press: var(--button-outlined-active-txtOn);
+  --_bg-press: var(--button-outlined-pressed-background); --_fg-press: var(--button-outlined-pressed-txtOn);
 }
 .uai-button[data-type="ghost"] {
   --_bg: var(--interface-function-ghost-normal-background); --_fg: var(--interface-function-ghost-normal-txtOn);
   --_bg-hover: var(--interface-function-ghost-action-background); --_fg-hover: var(--interface-function-ghost-action-txtOn);
-  --_bg-press: var(--interface-function-ghost-active-background); --_fg-press: var(--interface-function-ghost-active-txtOn);
+  --_bg-press: var(--interface-function-ghost-pressed-background); --_fg-press: var(--interface-function-ghost-pressed-txtOn);
   border-color: transparent; box-shadow: none; padding-inline: var(--button-ghost-padding-x);
   min-width: var(--button-min-height); justify-content: center; text-align: center;
 }

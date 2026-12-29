@@ -15,7 +15,7 @@
 @media (hover: hover) {
   .uai-accordion-trigger:hover { background: var(--accordion-header-action-background); color: var(--accordion-header-action-txtOn); }
 }
-.uai-accordion-trigger:active { background: var(--accordion-header-active-background); color: var(--accordion-header-active-txtOn); }
+.uai-accordion-trigger:active { background: var(--accordion-header-pressed-background); color: var(--accordion-header-pressed-txtOn); }
 .uai-accordion-trigger:focus-visible { outline: var(--focus-ring-width) solid var(--ui-focus-ring); outline-offset: var(--focus-ring-offset); }
 .uai-accordion-trigger > span { min-width: 0; flex: 1; overflow-wrap: anywhere; }
 .uai-accordion-trigger svg { width: var(--accordion-icon-size); height: var(--accordion-icon-size); flex: none; stroke-width: var(--accordion-chevron-weight); fill: none; stroke: currentColor; }
