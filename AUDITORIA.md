@@ -57,6 +57,7 @@ Ordem: gravidade, depois área. Medições e tabelas de apoio na seção 3.
 - **Evidência:** `tokens.css:56`: `--interface-function-primary-active-background: var(--marca-behavior-pressed-surface)`. `tokens.css:177`: `--marca-behavior-active-surface: var(--marca-palette-surface-60)` (tom claro, #65bcff no Claro). Níveis em `*-behavior-*`: lightest, active, normal, action, pressed, darkest; em `interface-function-*`: normal, action, active; em `ui-inverse-*`: action, active. `grep -- -active-` em `tokens.css` dá 74 variáveis: 24 são o nível claro da behavior; 50 são o estado pressionado (11 em `interface-function`, 2 em `ui-inverse` e 37 nos componentes, 5 deles nos CSS publicados). Usos fora dos arquivos gerados: `button.css:7,8,35,40,45,50`, `accordion.css:18`, `site.css:51,117`.
 - **Impacto:** Quem lê `--marca-behavior-active-*` espera o estado pressionado e recebe um tom claro. Renomear depois que houver consumidores do pacote é quebra de API.
 - **Recomendação:** Escolher um nome por significado (por exemplo `pressed` no estado e `tint` ou `soft` no nível claro da behavior), renomear no Figma, exportar com o CLI e atualizar os 9 pontos de CSS. Muda nomes de custom properties: versão minor (0.x) e aviso ao chat do Site.
+- **Resolvido:** nesta PR (`feat/tokens-pressed`): o estado passou a se chamar `pressed` (52 tokens); o nível `active` da behavior não mudou.
 
 ### P-01 · Alta · Pacote · esforço G: O CSS de tokens ficou ~5× maior sem componente novo: 78% dos tokens não são usados
 

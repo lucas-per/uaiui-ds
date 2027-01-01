@@ -839,14 +839,14 @@
 
 @media (hover: hover) {
   .uaiui-docs .uaiui-docs__search-results .uaiui-docs__search-item:hover {
-    background-color: var(--interface-function-ghost-active-background);
-    color: var(--interface-function-ghost-active-txtOn);
+    background-color: var(--interface-function-ghost-pressed-background);
+    color: var(--interface-function-ghost-pressed-txtOn);
   }
 }
 
 .uaiui-docs .uaiui-docs__search-results [aria-selected='true'] .uaiui-docs__search-item {
-  background-color: var(--interface-function-ghost-active-background);
-  color: var(--interface-function-ghost-active-txtOn);
+  background-color: var(--interface-function-ghost-pressed-background);
+  color: var(--interface-function-ghost-pressed-txtOn);
 }
 
 .uaiui-docs .uaiui-docs__search-results small {

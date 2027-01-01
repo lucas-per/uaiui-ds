@@ -27,12 +27,12 @@
           "$value": "{interface.function.ghost.action.txtOn}"
         }
       },
-      "active": {
+      "pressed": {
         "background": {
-          "$value": "{interface.function.ghost.active.background}"
+          "$value": "{interface.function.ghost.pressed.background}"
         },
         "txtOn": {
-          "$value": "{interface.function.ghost.active.txtOn}"
+          "$value": "{interface.function.ghost.pressed.txtOn}"
         }
       }
     }
@@ -72,15 +72,15 @@
           "$value": "{interface.function.ghost.action.txtOn}"
         }
       },
-      "active": {
+      "pressed": {
         "background": {
-          "$value": "{interface.function.ghost.active.background}"
+          "$value": "{interface.function.ghost.pressed.background}"
         },
         "txtOn": {
-          "$value": "{interface.function.ghost.active.txtOn}"
+          "$value": "{interface.function.ghost.pressed.txtOn}"
         },
         "icon": {
-          "$value": "{interface.function.ghost.active.txtOn}"
+          "$value": "{interface.function.ghost.pressed.txtOn}"
         }
       }
     },
@@ -197,12 +197,12 @@
           "$value": "{ui.inverse.action.txtOn}"
         }
       },
-      "active": {
+      "pressed": {
         "background": {
-          "$value": "{ui.inverse.active.surface}"
+          "$value": "{ui.inverse.pressed.surface}"
         },
         "txtOn": {
-          "$value": "{ui.inverse.active.txtOn}"
+          "$value": "{ui.inverse.pressed.txtOn}"
         }
       }
     },
@@ -304,12 +304,12 @@
           "$value": "{interface.function.ghost.action.txtOn}"
         }
       },
-      "active": {
+      "pressed": {
         "background": {
-          "$value": "{interface.function.ghost.active.background}"
+          "$value": "{interface.function.ghost.pressed.background}"
         },
         "thumb": {
-          "$value": "{interface.function.ghost.active.txtOn}"
+          "$value": "{interface.function.ghost.pressed.txtOn}"
         }
       }
     },
@@ -330,12 +330,12 @@
           "$value": "{ui.inverse.action.txtOn}"
         }
       },
-      "active": {
+      "pressed": {
         "background": {
-          "$value": "{ui.inverse.active.surface}"
+          "$value": "{ui.inverse.pressed.surface}"
         },
         "thumb": {
-          "$value": "{ui.inverse.active.txtOn}"
+          "$value": "{ui.inverse.pressed.txtOn}"
         }
       }
     },
@@ -393,8 +393,8 @@
       "action": {
         "$value": "{ui.inverse.action.surface}"
       },
-      "active": {
-        "$value": "{ui.inverse.active.surface}"
+      "pressed": {
+        "$value": "{ui.inverse.pressed.surface}"
       }
     },
     "thumb": {
@@ -404,8 +404,8 @@
       "action": {
         "$value": "{ui.inverse.action.txtOn}"
       },
-      "active": {
-        "$value": "{ui.inverse.active.txtOn}"
+      "pressed": {
+        "$value": "{ui.inverse.pressed.txtOn}"
       }
     },
     "tick": {
@@ -465,9 +465,9 @@
           "$value": "{interface.function.ghost.action.background}"
         }
       },
-      "active": {
+      "pressed": {
         "background": {
-          "$value": "{interface.function.ghost.active.background}"
+          "$value": "{interface.function.ghost.pressed.background}"
         }
       }
     },
@@ -488,12 +488,12 @@
           "$value": "{ui.inverse.action.txtOn}"
         }
       },
-      "active": {
+      "pressed": {
         "background": {
-          "$value": "{ui.inverse.active.surface}"
+          "$value": "{ui.inverse.pressed.surface}"
         },
         "mark": {
-          "$value": "{ui.inverse.active.txtOn}"
+          "$value": "{ui.inverse.pressed.txtOn}"
         }
       }
     },
@@ -561,9 +561,9 @@
           "$value": "{interface.function.ghost.action.background}"
         }
       },
-      "active": {
+      "pressed": {
         "background": {
-          "$value": "{interface.function.ghost.active.background}"
+          "$value": "{interface.function.ghost.pressed.background}"
         }
       }
     },
@@ -584,12 +584,12 @@
           "$value": "{ui.inverse.action.txtOn}"
         }
       },
-      "active": {
+      "pressed": {
         "background": {
-          "$value": "{ui.inverse.active.surface}"
+          "$value": "{ui.inverse.pressed.surface}"
         },
         "dot": {
-          "$value": "{ui.inverse.active.txtOn}"
+          "$value": "{ui.inverse.pressed.txtOn}"
         }
       }
     },
@@ -716,12 +716,12 @@
           "$value": "{interface.function.ghost.action.txtOn}"
         }
       },
-      "active": {
+      "pressed": {
         "background": {
-          "$value": "{interface.function.ghost.active.background}"
+          "$value": "{interface.function.ghost.pressed.background}"
         },
         "txtOn": {
-          "$value": "{interface.function.ghost.active.txtOn}"
+          "$value": "{interface.function.ghost.pressed.txtOn}"
         }
       }
     },
@@ -748,15 +748,15 @@
           "$value": "{ui.inverse.action.txtOn}"
         }
       },
-      "active": {
+      "pressed": {
         "background": {
-          "$value": "{ui.inverse.active.surface}"
+          "$value": "{ui.inverse.pressed.surface}"
         },
         "txtOn": {
-          "$value": "{ui.inverse.active.txtOn}"
+          "$value": "{ui.inverse.pressed.txtOn}"
         },
         "check": {
-          "$value": "{ui.inverse.active.txtOn}"
+          "$value": "{ui.inverse.pressed.txtOn}"
         }
       }
     },
@@ -818,12 +818,12 @@
           "$value": "{interface.function.ghost.action.txtOn}"
         }
       },
-      "active": {
+      "pressed": {
         "background": {
-          "$value": "{interface.function.ghost.active.background}"
+          "$value": "{interface.function.ghost.pressed.background}"
         },
         "icon": {
-          "$value": "{interface.function.ghost.active.txtOn}"
+          "$value": "{interface.function.ghost.pressed.txtOn}"
         }
       }
     },
@@ -943,15 +943,15 @@
           "$value": "{interface.function.ghost.action.txtOn}"
         }
       },
-      "active": {
+      "pressed": {
         "background": {
-          "$value": "{interface.function.ghost.active.background}"
+          "$value": "{interface.function.ghost.pressed.background}"
         },
         "txtOn": {
-          "$value": "{interface.function.ghost.active.txtOn}"
+          "$value": "{interface.function.ghost.pressed.txtOn}"
         },
         "bar": {
-          "$value": "{interface.function.ghost.active.txtOn}"
+          "$value": "{interface.function.ghost.pressed.txtOn}"
         }
       }
     },
@@ -981,18 +981,18 @@
           "$value": "{ui.inverse.action.txtOn}"
         }
       },
-      "active": {
+      "pressed": {
         "background": {
-          "$value": "{ui.inverse.active.surface}"
+          "$value": "{ui.inverse.pressed.surface}"
         },
         "txtOn": {
-          "$value": "{ui.inverse.active.txtOn}"
+          "$value": "{ui.inverse.pressed.txtOn}"
         },
         "check": {
-          "$value": "{ui.inverse.active.txtOn}"
+          "$value": "{ui.inverse.pressed.txtOn}"
         },
         "bar": {
-          "$value": "{ui.inverse.active.txtOn}"
+          "$value": "{ui.inverse.pressed.txtOn}"
         }
       }
     },
@@ -1028,15 +1028,15 @@
         "$value": "{interface.function.ghost.action.txtOn}"
       }
     },
-    "active": {
+    "pressed": {
       "background": {
-        "$value": "{interface.function.ghost.active.background}"
+        "$value": "{interface.function.ghost.pressed.background}"
       },
       "txtOn": {
-        "$value": "{interface.function.ghost.active.txtOn}"
+        "$value": "{interface.function.ghost.pressed.txtOn}"
       },
       "bar": {
-        "$value": "{interface.function.ghost.active.txtOn}"
+        "$value": "{interface.function.ghost.pressed.txtOn}"
       }
     },
     "disabled": {
@@ -1067,7 +1067,7 @@
           "$value": "{error.behavior.normal.border}"
         }
       },
-      "active": {
+      "pressed": {
         "background": {
           "$value": "{error.palette.surface.60}"
         },
