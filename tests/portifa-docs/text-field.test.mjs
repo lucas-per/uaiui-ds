@@ -161,9 +161,9 @@ test('Chromium: clicar em qualquer ponto da caixa, fora do botão, foca o input,
   const page = await abrir('/fixture.html');
   // A cada clique: tira o foco antes de ele agir e anota quem ficou com o foco depois.
   await page.evaluate(() => {
-    window.focos = [];
+    window.registro = [];
     addEventListener('mousedown', () => document.activeElement.blur(), true);
-    addEventListener('click', (e) => window.focos.push(`${document.activeElement.id}@${e.clientX},${e.clientY}`), true);
+    addEventListener('click', (e) => window.registro.push(`${document.activeElement.id}@${e.clientX},${e.clientY}`), true);
   });
   for (const d of DENSIDADES) {
     await densidade(page, d);
@@ -175,7 +175,7 @@ test('Chromium: clicar em qualquer ponto da caixa, fora do botão, foca o input,
         await page.mouse.click(x, y);
         n += 1;
       }
-      const focos = await page.evaluate(() => window.focos.splice(0));
+      const focos = await page.evaluate(() => window.registro.splice(0));
       assert.equal(focos.length, n, `${d} ${id}: todos os cliques chegaram`);
       assert.deepEqual(focos.filter((v) => !v.startsWith(`${id}-i@`)), [], `${d} ${id}: cliques que não focaram o input`);
     }
