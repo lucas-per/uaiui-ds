@@ -30,7 +30,7 @@ test('base.css: scroll-margin-top do <main> até 887px, marcado ADAPTAÇÃO UaiU
 });
 
 test('HTML gerado: o destino do skip link é o <main id="conteudo" tabindex="-1">, e a marca D20 não vai para o HTML', { skip: semBuild }, () => {
-  for (const f of ['index.html', 'tokens/index.html', 'componentes/accordion/index.html', 'componentes/button/index.html', 'componentes/toast/index.html']) {
+  for (const f of ['index.html', 'tokens/index.html', 'componentes/accordion/index.html', 'componentes/button/index.html', 'componentes/text-field/index.html', 'componentes/toast/index.html']) {
     const html = readFileSync(join('dist', f), 'utf8');
     assert.match(html, /<a class="skip[^"]*"[^>]*href="#conteudo"/, f);
     assert.match(html, /<main id="conteudo" tabindex="-1">/, f);

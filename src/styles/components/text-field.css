@@ -1,0 +1,108 @@
+/* text field: rótulo, campo (ícone, input e botão de texto) e mensagem de ajuda ou de erro. data-type="code" na raiz para código curto.
+   O input cobre a caixa inteira, inclusive a borda, para o clique em qualquer ponto dar foco nele; quem mostra o estado é a caixa, com :has(). */
+.uai-text-field { display: flex; flex-direction: column; gap: var(--text-field-stack-gap); min-width: 0; }
+.uai-text-field__label {
+  color: var(--text-field-label-txt);
+  font: var(--font-weight-label) var(--text-field-label-font-size)/var(--text-field-label-line-height) var(--font-family-label), monospace;
+  text-transform: var(--font-transform-label); overflow-wrap: anywhere;
+}
+.uai-text-field__field {
+  --_bg: var(--text-field-background); --_fg: var(--text-field-txtOn);
+  --_placeholder: var(--text-field-placeholder); --_border: var(--text-field-border-default);
+  position: relative; isolation: isolate; box-sizing: border-box;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  min-height: var(--text-field-min-height);
+  border: var(--border-width-default) solid var(--_border); border-radius: var(--radius-control);
+  background: var(--_bg); color: var(--_fg);
+  transition: border-color var(--motion-duration-press), background-color var(--motion-duration-press);
+}
+
+/* a borda do input é transparente e fica sobre a da caixa: o clique nela também conta, e o fundo do preenchimento automático não a cobre. */
+.uai-text-field__input {
+  grid-area: 1 / 1; box-sizing: border-box; appearance: none;
+  width: calc(100% + 2 * var(--border-width-default)); min-width: 0; margin: calc(-1 * var(--border-width-default));
+  padding: 0 var(--text-field-padding-x);
+  border: var(--border-width-default) solid transparent; border-radius: 0;
+  background: transparent; background-clip: padding-box; color: inherit;
+  font: 400 var(--text-field-input-font-size)/var(--text-field-input-line-height) var(--font-family-body), sans-serif;
+}
+.uai-text-field__input::placeholder { color: var(--_placeholder); opacity: 1; }
+.uai-text-field[data-type="code"] .uai-text-field__input { font-family: var(--font-family-label), monospace; letter-spacing: var(--text-field-code-letter-spacing); }
+
+/* ícone: antes ou depois do input. Fica por cima dele, sem receber o clique. */
+.uai-text-field__icon { grid-area: 1 / 1; z-index: 1; align-self: center; width: var(--text-field-icon-size); height: var(--text-field-icon-size); margin-inline: var(--text-field-padding-x); pointer-events: none; }
+.uai-text-field__input ~ .uai-text-field__icon { justify-self: end; }
+.uai-text-field__icon:not([hidden]) + .uai-text-field__input { padding-inline-start: calc(var(--text-field-padding-x) + var(--text-field-icon-size) + var(--text-field-gap)); }
+.uai-text-field__input:has(+ .uai-text-field__icon:not([hidden])) { padding-inline-end: calc(var(--text-field-padding-x) + var(--text-field-icon-size) + var(--text-field-gap)); }
+
+/* botão de texto no fim do campo. O ::after leva a área de toque até a borda do campo: 44 px ou mais nas três densidades. */
+.uai-text-field__action {
+  position: relative; grid-area: 1 / 2; box-sizing: border-box; appearance: none;
+  min-width: max(44px, var(--size-scale-x11)); margin: 0; padding: 0 var(--text-field-gap);
+  border: 0; border-radius: 0;
+  background: var(--interface-function-ghost-normal-background); color: var(--interface-function-ghost-normal-txtOn);
+  font: var(--font-weight-label) var(--text-field-label-font-size)/var(--text-field-label-line-height) var(--font-family-label), monospace;
+  text-transform: var(--font-transform-label); text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color var(--motion-duration-press), color var(--motion-duration-press);
+}
+.uai-text-field__action::after {
+  content: ""; position: absolute; inset-block: calc(-1 * var(--border-width-default));
+  inset-inline: 0 calc(-1 * var(--border-width-default));
+}
+@media (hover: hover) {
+  .uai-text-field__action:hover { background: var(--interface-function-ghost-action-background); color: var(--interface-function-ghost-action-txtOn); }
+}
+.uai-text-field__action:active { background: var(--interface-function-ghost-pressed-background); color: var(--interface-function-ghost-pressed-txtOn); }
+.uai-text-field__action:focus-visible { outline: var(--focus-ring-width) solid var(--ui-focus-ring); outline-offset: calc(-1 * (var(--focus-ring-width) + var(--focus-ring-offset))); }
+.uai-text-field__action:disabled, .uai-text-field__action[aria-disabled="true"] { background: var(--interface-function-ghost-normal-background); color: var(--text-field-disabled-txtOn); cursor: not-allowed; }
+/* Edge: com o botão presente, o de revelar senha do navegador sai. */
+.uai-text-field__field:has(> .uai-text-field__action:not([hidden])) > .uai-text-field__input::-ms-reveal { display: none; }
+
+/* mensagem: ajuda ou, com data-tone="error", erro com ícone. */
+.uai-text-field__message { margin: 0; color: var(--text-field-message-help-txt); font: 400 var(--text-field-message-font-size)/var(--text-field-message-line-height) var(--font-family-body), sans-serif; overflow-wrap: anywhere; }
+.uai-text-field__message[data-tone="error"] { display: flex; align-items: flex-start; gap: var(--text-field-message-gap); color: var(--text-field-message-error-txt); font-weight: 600; }
+.uai-text-field__message[data-tone="error"] > span { min-width: 0; }
+.uai-text-field__message-icon { flex: none; width: var(--text-field-message-line-height); height: var(--text-field-message-line-height); overflow: visible; fill: none; stroke: currentColor; stroke-width: 2px; stroke-linecap: square; stroke-linejoin: miter; }
+.uai-text-field__message-icon * { vector-effect: non-scaling-stroke; }
+
+/* estados, do mais fraco para o mais forte: hover, foco, erro, desativado. */
+@media (hover: hover) {
+  .uai-text-field__field:hover { --_border: var(--text-field-border-hover); }
+}
+.uai-text-field__field:has(> .uai-text-field__input:focus-visible) { --_border: var(--text-field-border-focus); outline: var(--focus-ring-width) solid var(--ui-focus-ring); outline-offset: var(--focus-ring-offset); }
+/* sem :has() a caixa não mostra o foco, então o contorno do próprio input só sai onde :has() existe. */
+@supports selector(:has(*)) { .uai-text-field__input:focus-visible { outline: none; } }
+.uai-text-field__field:has(> .uai-text-field__input[aria-invalid="true"]) { --_border: var(--text-field-border-error); }
+/* linha interna do erro: por cima do fundo do botão, sem receber o clique. */
+.uai-text-field__field:has(> .uai-text-field__input[aria-invalid="true"])::after { content: ""; position: absolute; inset: 0; z-index: 1; border: var(--border-width-default) solid var(--_border); pointer-events: none; }
+.uai-text-field__field:has(> .uai-text-field__input:is(:disabled, [aria-disabled="true"])) {
+  --_bg: var(--text-field-disabled-background); --_fg: var(--text-field-disabled-txtOn);
+  --_placeholder: var(--text-field-disabled-txtOn); --_border: var(--text-field-disabled-border);
+}
+.uai-text-field__field:has(> .uai-text-field__input:is(:disabled, [aria-disabled="true"]))::after { content: none; }
+.uai-text-field__input:is(:disabled, [aria-disabled="true"]) { opacity: 1; -webkit-text-fill-color: currentColor; cursor: not-allowed; }
+/* preenchimento automático: o navegador impõe o fundo dele, então a sombra interna o cobre com o do tema. O filter é o do Firefox. */
+.uai-text-field__input:autofill { box-shadow: inset 0 0 0 100vmax var(--_bg); -webkit-text-fill-color: var(--_fg); caret-color: var(--_fg); filter: none; }
+
+/* [hidden] vale na raiz e em qualquer parte. Fica depois de toda regra de display acima (mesma especificidade, vence a última). */
+.uai-text-field[hidden], .uai-text-field [hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .uai-text-field__field, .uai-text-field__action { transition: none; } }
+
+/* alto contraste, hover: só com mouse. Fica antes do bloco abaixo para o :hover continuar vindo antes do :active (mesma especificidade). */
+@media (forced-colors: active) and (hover: hover) {
+  .uai-text-field__field:hover { --_border: Highlight; }
+  .uai-text-field__action:hover { background: Highlight; color: HighlightText; }
+}
+/* alto contraste: cores de sistema. Sem forced-color-adjust: none, a borda transparente do input apareceria sobre a da caixa.
+   Erro: borda dupla (4 px), ícone e peso 600. Desativado: GrayText. */
+@media (forced-colors: active) {
+  .uai-text-field__field { --_bg: Canvas; --_fg: CanvasText; --_placeholder: GrayText; --_border: CanvasText; forced-color-adjust: none; }
+  .uai-text-field__action { background: ButtonFace; color: ButtonText; }
+  .uai-text-field__action:active { background: Highlight; color: HighlightText; }
+  .uai-text-field__action:focus-visible { outline-color: Highlight; }
+  .uai-text-field__action:disabled, .uai-text-field__action[aria-disabled="true"] { background: Canvas; color: GrayText; }
+  .uai-text-field__field:has(> .uai-text-field__input:focus-visible) { --_border: Highlight; outline-color: Highlight; }
+  .uai-text-field__field:has(> .uai-text-field__input[aria-invalid="true"]) { --_border: CanvasText; }
+  .uai-text-field__field:has(> .uai-text-field__input:is(:disabled, [aria-disabled="true"])) { --_bg: Canvas; --_fg: GrayText; --_placeholder: GrayText; --_border: GrayText; }
+  .uai-text-field__message-icon { stroke: CanvasText; }
+}

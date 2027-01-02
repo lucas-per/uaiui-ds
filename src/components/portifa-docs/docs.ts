@@ -112,6 +112,18 @@ if (root) {
     if (panel) panel.hidden = !open;
   });
 
+  // Text field: Mostrar / Esconder a senha. Só o type, o texto e o aria-label mudam: o valor e o foco ficam onde estão.
+  root.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('.uai-text-field__action');
+    const input = button?.parentElement?.querySelector<HTMLInputElement>('.uai-text-field__input');
+    if (!button || !input || button.getAttribute('aria-disabled') === 'true') return;
+    const show = input.type === 'password';
+    const [from, to] = show ? ['Mostrar', 'Esconder'] : ['Esconder', 'Mostrar'];
+    input.type = show ? 'text' : 'password';
+    button.textContent = to;
+    button.setAttribute('aria-label', button.getAttribute('aria-label')!.replace(from, to));
+  });
+
   // Toast. O preview segue o padrão que a página ensina: a região viva já está na
   // página e o aviso entra nela (o anúncio vem da região; o toast não tem role).
   // Fechar (botão ou Esc) tira o aviso e devolve o foco ao botão que o abriu. Nada

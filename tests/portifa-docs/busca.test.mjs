@@ -79,12 +79,12 @@ after(async () => {
   await new Promise((ok) => (server ? server.close(ok) : ok()));
 });
 
-test('Chromium: depois de ↓×4 o item ativo está visível em 375×667 e em 1280×600 (B-02)', { skip: semNavegador }, async () => {
+test('Chromium: depois de ↓×5 o item ativo está visível em 375×667 e em 1280×600 (B-02)', { skip: semNavegador }, async () => {
   for (const [width, height] of [[375, 667], [1280, 600]]) {
     const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
     await page.goto(`${base}/`);
     await page.keyboard.press('Control+k');
-    for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowDown');
+    for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowDown');
     const r = await page.evaluate(() => {
       const list = document.querySelector('#uaiui-docs-results');
       const sel = list.querySelector('[aria-selected="true"]').getBoundingClientRect();

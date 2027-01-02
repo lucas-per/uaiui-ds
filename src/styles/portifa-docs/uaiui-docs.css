@@ -54,7 +54,9 @@
   margin: 0;
 }
 
-.uaiui-docs :focus-visible {
+/* ADAPTAÇÃO UaiUI (D22): o text field tem anel próprio (em volta da caixa; por dentro do botão). Sem a exceção, esta regra,
+   de mesma especificidade e carregada depois, punha um segundo anel no input. O :where() não muda a especificidade. */
+.uaiui-docs :focus-visible:where(:not(.uai-text-field *)) {
   outline: var(--focus-ring-width) solid var(--ui-focus-ring);
   outline-offset: var(--focus-ring-offset);
 }

@@ -45,6 +45,7 @@
     "./components/button.css": "./src/styles/components/button.css",
     "./components/accordion.css": "./src/styles/components/accordion.css",
     "./components/toast.css": "./src/styles/components/toast.css",
+    "./components/text-field.css": "./src/styles/components/text-field.css",
     "./tokens/uaiui.resolver.json": "./tokens/uaiui.resolver.json",
     "./tokens/*": "./tokens/*",
     "./package.json": "./package.json"
