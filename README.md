@@ -34,6 +34,7 @@ O uso por tag do GitHub continua funcionando (`npm i github:lucas-per/uaiui-ds#v
 @import '@uaiui/ds/components/button.css';
 @import '@uaiui/ds/components/accordion.css';
 @import '@uaiui/ds/components/toast.css';
+@import '@uaiui/ds/components/text-field.css';
 ```
 
 Num bundler (Vite, Astro, webpack), o mesmo import vale em JavaScript:
@@ -68,4 +69,4 @@ Os tokens valem só dentro do wrapper `.uaiui`; nada vai para o `:root`:
 
 ## Primeira versão
 
-Accordion, button (com botão de ícone) e toast. Para documentar outro componente: acrescente os tokens dele aos JSON em `tokens/`, crie o CSS, a página e a entrada em `nav.ts`.
+Accordion, button (com botão de ícone), text field e toast. Para documentar outro componente: acrescente os tokens dele aos JSON em `tokens/`, crie o CSS, a página e a entrada em `nav.ts`.

@@ -73,8 +73,8 @@ test('links internos do HTML gerado e do sitemap apontam para páginas que exist
   const locs = [...sitemap.matchAll(/<loc>https:\/\/uaiui\.lpereira\.me(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
   for (const l of locs) if (!existe(l)) ruins.push(`sitemap: ${l} não existe`);
   console.log(`links internos verificados: ${total} em ${paginas.length} páginas; URLs no sitemap: ${locs.length}`);
-  assert.equal(paginas.length, 5);
-  assert.equal(locs.length, 5);
+  assert.equal(paginas.length, 6);
+  assert.equal(locs.length, 6);
   assert.deepEqual(ruins, []);
 });
 
@@ -96,7 +96,7 @@ test('Plus Jakarta Sans: igual à do repositório do Portifa (se a pasta irmã e
   assert.equal(createHash('sha256').update(orig).digest('hex'), createHash('sha256').update(readFileSync('src/assets/fonts/plus-jakarta-sans-variable.woff2')).digest('hex'));
 });
 
-test('preload das fontes (D12): as 5 páginas pedem a Plus Jakarta Sans e a DM Sans no <head>, no mesmo arquivo do url() do CSS', { skip: !existsSync('dist') && 'rode npm run build antes' }, () => {
+test('preload das fontes (D12): as 6 páginas pedem a Plus Jakarta Sans e a DM Sans no <head>, no mesmo arquivo do url() do CSS', { skip: !existsSync('dist') && 'rode npm run build antes' }, () => {
   const cssGerado = arquivos('dist/_astro', '.css').map((f) => readFileSync(f, 'utf8')).join('\n');
   for (const p of arquivos('dist', '.html')) {
     const html = readFileSync(p, 'utf8');

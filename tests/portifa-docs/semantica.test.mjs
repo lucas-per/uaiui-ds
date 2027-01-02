@@ -14,7 +14,7 @@ import { pathToFileURL } from 'node:url';
 
 const semBuild = !existsSync('dist') && 'rode npm run build antes';
 const arquivos = (dir, ext) => readdirSync(dir).flatMap((n) => { const p = join(dir, n); return statSync(p).isDirectory() ? arquivos(p, ext) : p.endsWith(ext) ? [p] : []; });
-const rotas = ['index.html', 'tokens/index.html', 'componentes/accordion/index.html', 'componentes/button/index.html', 'componentes/toast/index.html'];
+const rotas = ['index.html', 'tokens/index.html', 'componentes/accordion/index.html', 'componentes/button/index.html', 'componentes/text-field/index.html', 'componentes/toast/index.html'];
 
 // ---------- estáticos ----------
 
@@ -22,7 +22,7 @@ test('Accordion (código): h2 "Demonstração" só para leitor de tela antes do 
   const src = readFileSync('src/pages/componentes/accordion.astro', 'utf8');
   assert.match(src, /ADAPTAÇÃO UaiUI \(D18, B-04\)/);
   assert.ok(/<h2 class="uaiui-docs__sr-only">Demonstração<\/h2>\s*<Example code=\{basic\}/.test(src), 'o h2 oculto vem logo antes do primeiro exemplo');
-  for (const f of ['button', 'toast']) assert.ok(!/sr-only/.test(readFileSync(`src/pages/componentes/${f}.astro`, 'utf8')), `${f} não ganha título oculto`);
+  for (const f of ['button', 'text-field', 'toast']) assert.ok(!/sr-only/.test(readFileSync(`src/pages/componentes/${f}.astro`, 'utf8')), `${f} não ganha título oculto`);
 });
 
 test('CodeBlock (código): <pre> com tabindex, role="group" e aria-label, marcado ADAPTAÇÃO UaiUI (D18); nunca role="region"', () => {

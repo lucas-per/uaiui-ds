@@ -28,7 +28,7 @@ test('todo var() usado no chrome tem definição nos tokens do chrome', () => {
 // Regiões do chrome no HTML gerado (os quatro são filhos diretos do <body>, sem aninhar <header>/<footer>).
 const regioes = (html) => [...html.matchAll(/<(header|footer) class="(site-header-mobile|site-footer-mobile|site-header|site-footer)(?=[ "])[^"]*"[\s\S]*?<\/\1>/g)].map((m) => ({ classe: m[2], html: m[0] }));
 // Rotas da documentação desde a PR no padrão do Portifa (/, /tokens/, /componentes/<nome>/); o /docs/ saiu.
-const paginas = ['dist/index.html', 'dist/tokens/index.html', 'dist/componentes/button/index.html', 'dist/componentes/accordion/index.html', 'dist/componentes/toast/index.html'];
+const paginas = ['dist/index.html', 'dist/tokens/index.html', 'dist/componentes/button/index.html', 'dist/componentes/accordion/index.html', 'dist/componentes/text-field/index.html', 'dist/componentes/toast/index.html'];
 
 test('links do chrome: absolutos (ou mailto), exceto "UaiUI DS"; nenhum caminho com /uaiui', { skip: !existsSync('dist') && 'rode npm run build antes' }, () => {
   let total = 0; const ruins = [];

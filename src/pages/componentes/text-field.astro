@@ -1,0 +1,138 @@
+---
+// Text field: página nova deste repositório (não existe no Portifa; ver D22 em docs/DOCS-PORTIFA.md), na mesma
+// estrutura das outras páginas de componente. O título e a descrição vêm de uaiui-nav.ts. O CSS do componente entra
+// só nesta página; o bloco de código mostra o próprio arquivo do pacote (?raw). Mostrar / Esconder: docs.ts.
+import '../../styles/components/text-field.css';
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import Example from '../../components/portifa-docs/Example.astro';
+import CodeBlock from '../../components/portifa-docs/CodeBlock.astro';
+import PropsTable from '../../components/portifa-docs/PropsTable.astro';
+import css from '../../styles/components/text-field.css?raw';
+import { svg } from '../../components/portifa-docs/icons';
+
+interface Field {
+  id: string;
+  label: string;
+  /** Atributos do input, sem id nem aria-describedby. */
+  input: string;
+  help?: string;
+  error?: string;
+  /** Botão Mostrar: o que ele mostra ("senha"). */
+  reveal?: string;
+  disabled?: boolean;
+  code?: boolean;
+}
+const field = ({ id, label, input, help, error, reveal, disabled, code }: Field) => {
+  const message = error
+    ? `
+  <p class="uai-text-field__message" id="${id}-msg" data-tone="error">
+    ${svg('alert', 'uai-text-field__message-icon')}
+    <span>${error}</span>
+  </p>`
+    : help
+      ? `
+  <p class="uai-text-field__message" id="${id}-msg">${help}</p>`
+      : '';
+  return `<div class="uai-text-field"${code ? ' data-type="code"' : ''}>
+  <label class="uai-text-field__label" for="${id}">${label}</label>
+  <div class="uai-text-field__field">
+    <input class="uai-text-field__input" id="${id}" ${input}${error ? ' aria-invalid="true"' : ''}${message ? ` aria-describedby="${id}-msg"` : ''}${disabled ? ' disabled' : ''}>${reveal ? `
+    <button class="uai-text-field__action" type="button" aria-label="Mostrar ${reveal}"${disabled ? ' disabled' : ''}>Mostrar</button>` : ''}
+  </div>${message}
+</div>`;
+};
+
+const password = (autocomplete: string, value = '') => `type="password" autocomplete="${autocomplete}" autocapitalize="none" spellcheck="false"${value ? ` value="${value}"` : ''}`;
+const otp = (value = '') => `type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" ${value ? `value="${value}"` : 'placeholder="000000"'}`;
+
+const email = field({ id: 'email', label: 'E-mail', input: 'type="email" autocomplete="email" placeholder="nome@exemplo.com"', help: 'Usamos só para entrar na sua conta.' });
+const senha = field({ id: 'senha', label: 'Senha', input: password('current-password', 'exemplo1234'), reveal: 'senha' });
+const novaSenha = field({ id: 'nova-senha', label: 'Nova senha', input: password('new-password', 'exemplo'), reveal: 'nova senha', error: 'A senha precisa ter pelo menos 12 caracteres.' });
+const codigo = field({ id: 'codigo', label: 'Código de 6 dígitos', input: otp(), help: 'Use o código que apareceu para o Meu App.', code: true });
+const codigoErro = field({ id: 'codigo-erro', label: 'Código de 6 dígitos', input: otp('123456'), error: 'Código incorreto ou vencido. Digite o código que aparece agora.', code: true });
+const desativado = [
+  field({ id: 'email-desativado', label: 'E-mail', input: 'type="email" value="nome@exemplo.com"', disabled: true }),
+  field({ id: 'senha-desativada', label: 'Senha', input: password('current-password', 'exemplo1234'), reveal: 'senha', disabled: true }),
+].join('\n');
+
+const revealJs = `document.addEventListener('click', (event) => {
+  const button = event.target.closest('.uai-text-field__action');
+  if (!button) return;
+  const input = button.parentElement.querySelector('.uai-text-field__input');
+  const show = input.type === 'password';
+  const [from, to] = show ? ['Mostrar', 'Esconder'] : ['Esconder', 'Mostrar'];
+  input.type = show ? 'text' : 'password';
+  button.textContent = to;
+  button.setAttribute('aria-label', button.getAttribute('aria-label').replace(from, to));
+});`;
+const ariaDisabled = `<input class="uai-text-field__input" id="email" type="email" value="nome@exemplo.com" aria-disabled="true" readonly>`;
+const focusJs = `// Depois do envio, com aria-invalid e as mensagens já na página:
+form.querySelector('[aria-invalid="true"]')?.focus();`;
+const liveRegion = `<!-- Na página desde o início, vazia. Escreva nela o texto do erro quando o foco não mudar. -->
+<div id="avisos-do-formulario" aria-live="polite"></div>`;
+const rows = [
+  { name: 'data-type', type: 'code', default: 'ausente', description: 'Na raiz. Para código curto: JetBrains Mono 400 com espaço entre os caracteres, num campo só. Vale para o valor e para o placeholder.' },
+  { name: 'uai-text-field__label', type: 'label', description: 'Rótulo, sempre visível, com <code>for</code> igual ao <code>id</code> do input.' },
+  { name: 'uai-text-field__field', type: 'div', description: 'A caixa: borda, fundo e anel de foco. Mostra o estado do input. Clicar em qualquer ponto dela, fora do botão, põe o foco no input.' },
+  { name: 'uai-text-field__icon', type: 'svg', default: 'ausente', description: 'Ícone decorativo, com <code>aria-hidden="true"</code>: no início (antes do input) ou no fim (depois dele). No fim, não combine com o botão.' },
+  { name: 'uai-text-field__input', type: 'input', description: 'O campo nativo. <code>aria-invalid="true"</code> liga o erro; <code>disabled</code> ou <code>aria-disabled="true"</code>, o desativado.' },
+  { name: 'uai-text-field__action', type: 'button type="button"', default: 'ausente', description: 'Botão de texto no fim do campo, com um verbo curto: Mostrar, Esconder.' },
+  { name: 'uai-text-field__message', type: 'p', default: 'ausente', description: 'Ajuda ou erro, ligada ao input por <code>aria-describedby</code>.' },
+  { name: 'data-tone', type: 'error', default: 'ausente', description: 'Na mensagem. Cor de erro e peso 600. Leva o ícone <code>uai-text-field__message-icon</code> e o texto num <code>&lt;span&gt;</code>.' },
+  { name: 'hidden', type: 'boolean', default: 'ausente', description: 'Esconde a raiz ou qualquer parte: botão, mensagem, ícones.' },
+];
+---
+<DocsLayout lead="Recebe texto curto de uma linha: e-mail, senha, código de 6 dígitos.">
+
+  <Example code={email} column label="Campo com mensagem de ajuda" />
+
+  <h2 id="instalacao">Instalação</h2>
+  <p>Instale o pacote e importe os tokens (veja <a href="/#instalacao">Instalação</a>). Depois, importe o CSS do componente:</p>
+  <CodeBlock lang="css" code={`@import '@uaiui/ds/components/text-field.css';`} />
+  <p><strong>Fontes:</strong> o pacote não traz os arquivos. O seu app carrega DM Sans 400 e 600 (texto digitado e mensagens) e JetBrains Mono 400 e 700 (código, rótulo e botão).</p>
+  <p><strong>Sem npm ou sem bundler:</strong> copie o CSS abaixo para <code>text-field.css</code> e ligue o arquivo no projeto.</p>
+  <CodeBlock code={css} lang="css" />
+
+  <h2 id="uso">Uso</h2>
+  <CodeBlock code={senha} />
+  <div class="uaiui-docs__callout uaiui-docs__callout--use"><p><strong>Quando usar.</strong> Para texto curto de uma linha: nome, e-mail, senha, código, busca. Sempre com rótulo visível; o placeholder só dá um exemplo.</p></div>
+  <div class="uaiui-docs__callout uaiui-docs__callout--avoid"><p><strong>Quando não usar.</strong> Para texto longo ou de várias linhas, use uma área de texto. Para escolher entre opções fixas, use um seletor. Não troque o rótulo pelo placeholder.</p></div>
+
+  <h2 id="exemplos">Exemplos</h2>
+  <Example title="Senha" description="O botão Mostrar troca o type do input, o texto e o aria-label. O valor e o foco não mudam." code={senha} column />
+  <CodeBlock lang="js" code={revealJs} />
+  <p>O texto visível e o <code>aria-label</code> trocam juntos: "Mostrar senha" vira "Esconder senha". Não use <code>aria-pressed</code> junto.</p>
+  <Example title="Nova senha com erro" description="Borda dupla, ícone e texto em peso 600: o erro não depende só da cor." code={novaSenha} column />
+  <Example title="Código de 6 dígitos" description="Um campo só, para colar e preencher sozinho: inputmode numeric, autocomplete one-time-code e maxlength 6." code={codigo} column />
+  <Example title="Código com erro" code={codigoErro} column />
+  <Example title="Desativado" description="Com o botão no campo, desative os dois: o input e o botão." code={desativado} column />
+  <p><strong>Com <code>aria-disabled="true"</code></strong>, o campo continua na ordem de Tab e ganha só a aparência de desativado: ainda dá para digitar nele. O seu app também precisa pôr <code>readonly</code> no input e ignorar o clique no botão.</p>
+  <CodeBlock code={ariaDisabled} />
+
+  <h2 id="props">Anatomia</h2>
+  <PropsTable rows={rows} caption="Partes e atributos do text field" />
+
+  <h2 id="movimento">Movimento e foco</h2>
+  <ul>
+    <li>Com mouse, no hover, a borda escurece. No toque não há hover.</li>
+    <li>Anel de foco: 2 px de espessura e 2 px de afastamento, em volta do campo. No botão, o anel fica por dentro dele, e o campo não mostra o seu.</li>
+    <li>Transição de 100 ms; sem transição com <code>prefers-reduced-motion</code>.</li>
+  </ul>
+
+  <h2 id="acessibilidade">Acessibilidade</h2>
+  <ul>
+    <li>Ligue o rótulo ao input com <code>for</code> e <code>id</code>, e a mensagem com <code>aria-describedby</code>.</li>
+    <li>O <code>aria-label</code> do botão começa pelo texto visível e diz o alvo: "Mostrar nova senha", "Esconder nova senha".</li>
+    <li>Use <code>type="button"</code> no botão, para ele não enviar o formulário.</li>
+    <li>Área de toque do botão de pelo menos 44 × 44 px nas três densidades; ela inclui a borda do campo.</li>
+    <li>O texto digitado tem no mínimo 16 px em todas as densidades, para o iOS não dar zoom no foco.</li>
+    <li>Em alto contraste, o erro mantém a borda dupla e o ícone, e o desativado usa a cor de texto inativo do sistema.</li>
+  </ul>
+  <h3>Anúncio do erro</h3>
+  <p>O CSS não anuncia nada: quem faz isso é o seu app, quando o erro aparece depois do envio. Marque os campos com <code>aria-invalid="true"</code>, mostre as mensagens e mova o foco para o primeiro campo inválido. O leitor de tela lê o rótulo, o estado inválido e a mensagem ligada por <code>aria-describedby</code>.</p>
+  <CodeBlock lang="js" code={focusJs} />
+  <p>Se o foco não mudar, a mensagem nova pode não ser lida. Acontece quando a validação roda sem envio ou quando o foco já está no campo inválido, como no Enter dentro do campo de código. Nesse caso, escreva o erro também numa região viva que já exista no DOM; uma região criada junto com o texto pode não ser anunciada.</p>
+  <CodeBlock code={liveRegion} />
+  <h3>Contraste</h3>
+  <p>Texto digitado, placeholder, rótulo e mensagens acima de 8:1, e texto do botão acima de 7:1 em todos os estados, no Claro e no Escuro. Bordas acima de 3:1: a normal tem 3,8:1 no Claro e 4,5:1 no Escuro; a de erro, mais de 6:1. Onde a linha interna do erro passa sobre o botão pressionado, 3,1:1 no Claro. O texto desativado tem 3,8:1 no Claro; a WCAG não exige contraste de controles inativos.</p>
+</DocsLayout>

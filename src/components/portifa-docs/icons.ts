@@ -8,6 +8,7 @@ export const icons = {
   success: '<path d="M5 12.5l4.5 4.5L19 7"/>',
   warning: '<path d="M12 4L3 20h18z"/><path d="M12 10v5M12 17.5v.5"/>',
   error: '<path d="M4 4h16v16H4z"/><path d="M9 9l6 6M15 9l-6 6"/>',
+  alert: '<path d="M12 3L22 20H2z"/><path d="M12 9v5M12 16.8v.5"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
 } as const;
 

@@ -26,7 +26,8 @@ import { docsComponents } from '../components/portifa-docs/config/uaiui-nav';
   <CodeBlock lang="css" code={`@import '@uaiui/ds/tokens-wrapper.css';
 @import '@uaiui/ds/components/button.css';
 @import '@uaiui/ds/components/accordion.css';
-@import '@uaiui/ds/components/toast.css';`} />
+@import '@uaiui/ds/components/toast.css';
+@import '@uaiui/ds/components/text-field.css';`} />
   <p>O <code>@import</code> pelo nome do pacote só funciona com bundler (Vite, Astro, webpack e semelhantes); o navegador não resolve o nome.</p>
   <p>Os tokens de <code>tokens-wrapper.css</code> valem só dentro de um elemento com a classe <code>uaiui</code>:</p>
   <CodeBlock lang="html" code={`<div class="uaiui" data-uaiui-theme="dark" data-uaiui-density="compact">…</div>`} />
@@ -52,5 +53,5 @@ import { docsComponents } from '../components/portifa-docs/config/uaiui-nav';
 
   <h2 id="como-ler">Como ler cada página</h2>
   <p>Cada componente traz o <strong>Preview</strong> e o <strong>Código</strong> do mesmo exemplo, a instalação, quando usar e quando não usar, os atributos, e os requisitos de acessibilidade que ficam fora do Figma (papéis ARIA, teclado, movimento).</p>
-  <div class="uaiui-docs__callout"><p>Esta é a primeira versão, com três componentes: accordion, button (com o botão de ícone) e toast. Os demais componentes do arquivo do Figma entram em seguida.</p></div>
+  <div class="uaiui-docs__callout"><p>Esta é a primeira versão, com quatro componentes: accordion, button (com o botão de ícone), text field e toast. Os demais componentes do arquivo do Figma entram em seguida.</p></div>
 </DocsLayout>

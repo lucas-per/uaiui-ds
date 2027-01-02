@@ -39,6 +39,7 @@ export const docsNav: DocsNavGroup[] = [
     items: [
       { title: 'Accordion', href: '/componentes/accordion/', description: 'Esconde conteúdo secundário que a pessoa consulta sob demanda.' },
       { title: 'Button', href: '/componentes/button/', description: 'Dispara uma ação. Três tipos (filled, outlined, ghost) e três estilos.' },
+      { title: 'Text field', href: '/componentes/text-field/', description: 'Recebe texto curto de uma linha: e-mail, senha, código de 6 dígitos. Com ajuda, erro e botão de texto no campo.', status: 'novo' },
       { title: 'Toast', href: '/componentes/toast/', description: 'Aviso curto que aparece depois de uma ação ou de um evento: salvou, falhou, nova versão. Não bloqueia a tela.', status: 'novo' },
     ],
   },
