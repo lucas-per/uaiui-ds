@@ -254,9 +254,6 @@
       "error": {
         "txt": {
           "$value": "{error.behavior.normal.txt}"
-        },
-        "bar": {
-          "$value": "{error.behavior.normal.border}"
         }
       }
     },
@@ -1205,6 +1202,81 @@
       "pending": {
         "$value": "{ui.border.field}"
       }
+    }
+  },
+  "alert": {
+    "neutral": {
+      "background": {
+        "$value": "{ui.bg.page}"
+      },
+      "border": {
+        "$value": "{ui.border.strong}"
+      },
+      "bar": {
+        "$value": "{ui.fg.default}"
+      },
+      "icon": {
+        "$value": "{ui.fg.default}"
+      }
+    },
+    "success": {
+      "background": {
+        "$value": "{success.behavior.lightest.surface}"
+      },
+      "border": {
+        "$value": "{success.behavior.normal.border}"
+      },
+      "bar": {
+        "$value": "{success.behavior.normal.surface}"
+      },
+      "icon": {
+        "$value": "{success.behavior.normal.txt}"
+      }
+    },
+    "warning": {
+      "background": {
+        "$value": "{warning.behavior.lightest.surface}"
+      },
+      "border": {
+        "$value": "{warning.behavior.normal.border}"
+      },
+      "bar": {
+        "$value": "{warning.behavior.normal.surface}"
+      },
+      "icon": {
+        "$value": "{warning.behavior.normal.txt}"
+      }
+    },
+    "error": {
+      "background": {
+        "$value": "{error.behavior.lightest.surface}"
+      },
+      "border": {
+        "$value": "{error.behavior.normal.border}"
+      },
+      "bar": {
+        "$value": "{error.behavior.normal.surface}"
+      },
+      "icon": {
+        "$value": "{error.behavior.normal.txt}"
+      }
+    },
+    "info": {
+      "background": {
+        "$value": "{info.behavior.lightest.surface}"
+      },
+      "border": {
+        "$value": "{info.behavior.normal.border}"
+      },
+      "bar": {
+        "$value": "{info.behavior.normal.surface}"
+      },
+      "icon": {
+        "$value": "{info.behavior.normal.txt}"
+      }
+    },
+    "txtOn": {
+      "$value": "{ui.fg.default}"
     }
   }
 }
