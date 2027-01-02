@@ -179,6 +179,11 @@
       "size": {
         "$value": { "value": 20, "unit": "px" }
       }
+    },
+    "code": {
+      "letter-spacing": {
+        "$value": "{size.scale-base}"
+      }
     }
   },
   "toggle": {
@@ -697,6 +702,41 @@
   "progress-indicator": {
     "width": {
       "$value": { "value": 296, "unit": "px" }
+    }
+  },
+  "alert": {
+    "padding": {
+      "$value": "{size.scale-x3}"
+    },
+    "gap": {
+      "$value": "{size.scale-x2}"
+    },
+    "content-gap": {
+      "$value": "{size.scale-base}"
+    },
+    "bar": {
+      "width": {
+        "$value": "{size.scale-x2}"
+      }
+    },
+    "icon-size": {
+      "$value": { "value": 20, "unit": "px" }
+    },
+    "font-size": {
+      "$value": { "value": 14, "unit": "px" }
+    },
+    "line-height": {
+      "$value": { "value": 20, "unit": "px" }
+    },
+    "icon": {
+      "weight": {
+        "$value": { "value": 2, "unit": "px" }
+      }
+    },
+    "actions": {
+      "gap": {
+        "$value": "{size.scale-x2}"
+      }
     }
   }
 }

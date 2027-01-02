@@ -9,6 +9,8 @@
   --size-scale-x4: 1rem;
   --size-scale-x6: 1.5rem;
   --size-scale-x11: 2.75rem;
+  --size-scale-x8: 2rem;
+  --size-scale-x12: 3rem;
   --border-width-default: 2px;
   --shadow-offset-component: 2px;
   --shadow-offset-component-hover: 4px;
@@ -281,7 +283,6 @@
   --text-field-label-txt: var(--ui-fg-default);
   --text-field-message-help-txt: var(--ui-fg-muted);
   --text-field-message-error-txt: var(--error-behavior-normal-txt);
-  --text-field-message-error-bar: var(--error-behavior-normal-border);
   --text-field-border-default: var(--ui-border-field);
   --text-field-border-hover: var(--ui-border-strong);
   --text-field-border-focus: var(--ui-border-strong);
@@ -509,6 +510,27 @@
   --progress-step-upcoming-label: var(--ui-fg-muted);
   --progress-step-connector-done: var(--ui-border-strong);
   --progress-step-connector-pending: var(--ui-border-field);
+  --alert-neutral-background: var(--ui-bg-page);
+  --alert-neutral-border: var(--ui-border-strong);
+  --alert-neutral-bar: var(--ui-fg-default);
+  --alert-neutral-icon: var(--ui-fg-default);
+  --alert-success-background: var(--success-behavior-lightest-surface);
+  --alert-success-border: var(--success-behavior-normal-border);
+  --alert-success-bar: var(--success-behavior-normal-surface);
+  --alert-success-icon: var(--success-behavior-normal-txt);
+  --alert-warning-background: var(--warning-behavior-lightest-surface);
+  --alert-warning-border: var(--warning-behavior-normal-border);
+  --alert-warning-bar: var(--warning-behavior-normal-surface);
+  --alert-warning-icon: var(--warning-behavior-normal-txt);
+  --alert-error-background: var(--error-behavior-lightest-surface);
+  --alert-error-border: var(--error-behavior-normal-border);
+  --alert-error-bar: var(--error-behavior-normal-surface);
+  --alert-error-icon: var(--error-behavior-normal-txt);
+  --alert-info-background: var(--info-behavior-lightest-surface);
+  --alert-info-border: var(--info-behavior-normal-border);
+  --alert-info-bar: var(--info-behavior-normal-surface);
+  --alert-info-icon: var(--info-behavior-normal-txt);
+  --alert-txtOn: var(--ui-fg-default);
   --marca-neutrals-surface-10: #fcfeff;
   --marca-neutrals-surface-25: #d6dee6;
   --marca-neutrals-surface-40: #b6bec6;
@@ -843,6 +865,7 @@
   --text-field-label-font-size: 0.875rem;
   --text-field-label-line-height: 1.125rem;
   --text-field-icon-size: 1.5rem;
+  --text-field-code-letter-spacing: var(--size-scale-base);
   --toggle-track-width: 2.75rem;
   --toggle-track-height: 1.5rem;
   --toggle-thumb-size: 1rem;
@@ -971,6 +994,15 @@
   --progress-step-label-font-size: 1rem;
   --progress-step-label-line-height: 1.5rem;
   --progress-indicator-width: 40rem;
+  --alert-padding: var(--size-scale-x4);
+  --alert-gap: var(--size-scale-x3);
+  --alert-content-gap: var(--size-scale-base);
+  --alert-bar-width: var(--size-scale-x2);
+  --alert-icon-size: 1.5rem;
+  --alert-font-size: 1rem;
+  --alert-line-height: 1.5rem;
+  --alert-icon-weight: 3px;
+  --alert-actions-gap: var(--size-scale-x3);
 }
 
 :root[data-theme="dark"] {
@@ -1604,6 +1636,7 @@
   --text-field-label-font-size: 0.875rem;
   --text-field-label-line-height: 1.125rem;
   --text-field-icon-size: 1.5rem;
+  --text-field-code-letter-spacing: var(--size-scale-base);
   --toggle-track-width: 3.25rem;
   --toggle-track-height: 1.75rem;
   --toggle-thumb-size: 1.25rem;
@@ -1732,6 +1765,15 @@
   --progress-step-label-font-size: 0.875rem;
   --progress-step-label-line-height: 1.25rem;
   --progress-indicator-width: 20.5rem;
+  --alert-padding: var(--size-scale-x4);
+  --alert-gap: var(--size-scale-x3);
+  --alert-content-gap: var(--size-scale-base);
+  --alert-bar-width: var(--size-scale-x2);
+  --alert-icon-size: 1.5rem;
+  --alert-font-size: 0.875rem;
+  --alert-line-height: 1.25rem;
+  --alert-icon-weight: 3px;
+  --alert-actions-gap: var(--size-scale-x3);
 }
 
 :root[data-density="compact"] {
@@ -1781,6 +1823,7 @@
   --text-field-label-font-size: 0.75rem;
   --text-field-label-line-height: 1rem;
   --text-field-icon-size: 1.25rem;
+  --text-field-code-letter-spacing: var(--size-scale-base);
   --toggle-track-width: 2.25rem;
   --toggle-track-height: 1.25rem;
   --toggle-thumb-size: 0.75rem;
@@ -1909,4 +1952,13 @@
   --progress-step-label-font-size: 0.875rem;
   --progress-step-label-line-height: 1.25rem;
   --progress-indicator-width: 18.5rem;
+  --alert-padding: var(--size-scale-x3);
+  --alert-gap: var(--size-scale-x2);
+  --alert-content-gap: var(--size-scale-base);
+  --alert-bar-width: var(--size-scale-x2);
+  --alert-icon-size: 1.25rem;
+  --alert-font-size: 0.875rem;
+  --alert-line-height: 1.25rem;
+  --alert-icon-weight: 2px;
+  --alert-actions-gap: var(--size-scale-x2);
 }

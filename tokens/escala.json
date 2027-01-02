@@ -25,6 +25,12 @@
     },
     "scale-x11": {
       "$value": { "value": 44, "unit": "px" }
+    },
+    "scale-x8": {
+      "$value": { "value": 32, "unit": "px" }
+    },
+    "scale-x12": {
+      "$value": { "value": 48, "unit": "px" }
     }
   }
 }

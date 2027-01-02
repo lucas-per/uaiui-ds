@@ -60,7 +60,9 @@
   "types": {
     "motion/duration/press": "duration",
     "font/transform/label": "string",
-    "modal/scrim/opacity": "number"
+    "modal/scrim/opacity": "number",
+    "size/scale-x8": "dimension",
+    "size/scale-x12": "dimension"
   },
   "newTokenExtensions": {
     "string": {
